@@ -12,6 +12,7 @@ in
 
     ./hints.nix
     ./fonts.nix
+    ./editor.nix
 
     ./agent.nix
   ];
@@ -25,18 +26,12 @@ in
       diff_view_style = "unified";
       proxy = "";
       semantic_tokens = "off";
-      show_whitespaces = "none";
+
       always_treat_brackets_as_autoclosed = true;
       disable_ai = true;
       format_on_save = "on";
-      tab_size = 2;
-      inline_code_actions = false;
-      relative_line_numbers = "enabled";
       scroll_beyond_last_line = "one_page";
       autosave = "on_focus_change";
-
-      minimap.show = "never";
-      scrollbar.show = "auto";
 
       session.trust_all_worktrees = true;
 
