@@ -1,0 +1,21 @@
+keys:
+  - &ember age189782ucvw5vkuw9rdzlfuw4nh8ggu07scnyj7xawzyqk05wzz9pq22j9dz
+  - &host age1dmr5qk5qlx4rpq26k00aswlv806yc7y0rehs2jq4x66kevys43dsmyxhkh
+
+creation_rules:
+  - path_regex: secrets/users/ember\.yaml$
+    key_groups:
+      - age:
+          - *host
+          - *ember
+
+  - path_regex: secrets/users/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *host
+
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini|toml)$
+    key_groups:
+      - age:
+          - *ember
+          - *host
