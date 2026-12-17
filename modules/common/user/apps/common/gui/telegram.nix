@@ -10,9 +10,9 @@ in
       Context = {
         "filesystems" = [ "/nix/store:ro" ];
         sockets = [
-          "x11"
-          "fallback-x11"
-          "!wayland"
+          "!x11"
+          "!fallback-x11"
+          "wayland"
         ];
       };
 

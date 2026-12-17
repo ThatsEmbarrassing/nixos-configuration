@@ -5,5 +5,6 @@ _: {
     ./xkb.nix
     ./docker.nix
     ./ollama.nix
+    ./flatpak.nix
   ];
 }
