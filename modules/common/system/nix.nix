@@ -1,7 +1,6 @@
 _: {
   nix = {
     gc.automatic = false;
-    optimise.automatic = true;
 
     settings = {
       auto-optimise-store = true;
@@ -11,7 +10,7 @@ _: {
       ];
       warn-dirty = false;
       fallback = true;
-      connect-timeout = 1;
+      connect-timeout = 5;
       max-jobs = 2;
       cores = 4;
     };
