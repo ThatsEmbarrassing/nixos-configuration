@@ -8,5 +8,6 @@ _: {
     ./shell.nix
     ./markdown.nix
     ./python.nix
+    ./dockerfile.nix
   ];
 }
