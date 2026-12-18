@@ -7,5 +7,6 @@ _: {
     ./yaml.nix
     ./shell.nix
     ./markdown.nix
+    ./python.nix
   ];
 }
