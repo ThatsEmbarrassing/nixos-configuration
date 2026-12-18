@@ -13,6 +13,11 @@
     ];
 
     userSettings = {
+      file_scan_exclusions = [
+        "**/result"
+        "**/result-*"
+      ];
+
       lsp.nixd.settings = {
         formatting.command = [ "nixfmt" ];
       };

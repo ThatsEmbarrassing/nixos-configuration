@@ -13,6 +13,7 @@ in
     ./hints.nix
     ./fonts.nix
     ./editor.nix
+    ./workspace.nix
 
     ./agent.nix
   ];
@@ -32,8 +33,6 @@ in
       format_on_save = "on";
       scroll_beyond_last_line = "one_page";
       autosave = "on_focus_change";
-
-      session.trust_all_worktrees = true;
 
       gutter = {
         min_line_number_digits = 2;

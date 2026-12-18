@@ -7,6 +7,14 @@
     ];
 
     userSettings = {
+      file_scan_exclusions = [
+        "**/node_modules"
+        "**/.next"
+        "**/.turbo"
+        "**/dist"
+        "**/coverage"
+      ];
+
       lsp = {
         vtsls = {
           enable_lsp_tasks = true;
