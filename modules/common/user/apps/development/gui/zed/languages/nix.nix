@@ -1,4 +1,5 @@
 { pkgs, ... }: {
+
   programs.zed-editor = {
     extraPackages = with pkgs; [
       nixd
@@ -13,7 +14,6 @@
 
     userSettings = {
       lsp.nixd.settings = {
-        nixpkgs.expr = "import <nixpkgs> {}";
         formatting.command = [ "nixfmt" ];
       };
 
@@ -23,7 +23,7 @@
           "!nil"
         ];
 
-        formatter.external.command = "nixfmt";
+        formatter = "language_server";
       };
     };
   };

@@ -1,0 +1,19 @@
+{
+  "lsp": {
+    "nixd": {
+      "settings": {
+        "nixpkgs": {
+          "expr": "import (builtins.getFlake (builtins.getEnv \"NIXOS_CONFIG_ROOT\")).inputs.nixpkgs {}",
+        },
+        "options": {
+          "nixos": {
+            "expr": "(builtins.getFlake (builtins.getEnv \"NIXOS_CONFIG_ROOT\")).nixosConfigurations.${builtins.getEnv \"NIXOS_CONFIG_HOST\"}.options",
+          },
+          "home-manager": {
+            "expr": "(builtins.getFlake (builtins.getEnv \"NIXOS_CONFIG_ROOT\")).homeConfigurations.${builtins.getEnv \"NIXOS_CONFIG_USER\"}.options",
+          },
+        },
+      },
+    },
+  },
+}
