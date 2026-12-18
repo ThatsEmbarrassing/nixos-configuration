@@ -29,5 +29,10 @@ _: {
     minimap.show = "never";
     scrollbar.show = "auto";
     show_whitespaces = "none";
+
+    always_treat_brackets_as_autoclosed = true;
+
+    format_on_save = "on";
+    autosave = "on_focus_change";
   };
 }

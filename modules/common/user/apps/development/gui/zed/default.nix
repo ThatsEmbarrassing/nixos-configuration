@@ -28,11 +28,9 @@ in
       proxy = "";
       semantic_tokens = "off";
 
-      always_treat_brackets_as_autoclosed = true;
       disable_ai = true;
-      format_on_save = "on";
+
       scroll_beyond_last_line = "one_page";
-      autosave = "on_focus_change";
 
       gutter = {
         min_line_number_digits = 2;
