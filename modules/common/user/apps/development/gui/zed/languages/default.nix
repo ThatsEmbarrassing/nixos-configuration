@@ -6,5 +6,6 @@ _: {
     ./typescript.nix
     ./yaml.nix
     ./shell.nix
+    ./markdown.nix
   ];
 }
