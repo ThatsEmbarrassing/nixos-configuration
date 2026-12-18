@@ -14,6 +14,7 @@ in
     ./fonts.nix
     ./editor.nix
     ./workspace.nix
+    ./git.nix
 
     ./agent.nix
   ];
@@ -24,7 +25,6 @@ in
     defaultEditor = true;
 
     userSettings = {
-      diff_view_style = "unified";
       proxy = "";
       semantic_tokens = "off";
 
