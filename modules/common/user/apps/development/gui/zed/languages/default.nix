@@ -5,5 +5,6 @@ _: {
     ./just.nix
     ./typescript.nix
     ./yaml.nix
+    ./shell.nix
   ];
 }
