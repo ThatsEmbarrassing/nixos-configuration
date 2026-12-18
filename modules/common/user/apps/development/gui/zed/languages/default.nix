@@ -4,5 +4,6 @@ _: {
     ./toml.nix
     ./just.nix
     ./typescript.nix
+    ./yaml.nix
   ];
 }
