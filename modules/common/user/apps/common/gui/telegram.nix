@@ -17,7 +17,7 @@ in
       };
 
       Environment = {
-        QT_QPA_PLATFORM = "xcb";
+        QT_QPA_PLATFORM = "wayland";
       };
     };
   };
