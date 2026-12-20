@@ -19,7 +19,7 @@ pkgs.runCommand "cava-bg-parallax-assets"
 
     python3 ${./generator/main.py} \
       --wallpaper "${assetsDir}/wallpaper.jpg" \
-      --sky "${assetsDir}/planet_sky.jpg" \
+      --sky "${assetsDir}/moon.png" \
       --layers-config "${./layers.json}" \
       --output "$out"
 

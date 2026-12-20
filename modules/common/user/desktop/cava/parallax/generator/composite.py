@@ -3,6 +3,18 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+# cava-bg uses sRGB textures and prefers an sRGB output surface. Alpha is linear.
+_SRGB = np.arange(256, dtype=np.float32) / 255.0
+_LINEAR = np.where(_SRGB <= 0.04045, _SRGB / 12.92, ((_SRGB + 0.055) / 1.055) ** 2.4)
+
+
+def encode_srgb(linear):
+    linear = np.clip(linear, 0.0, 1.0)
+    srgb = np.where(
+        linear <= 0.0031308, linear * 12.92, 1.055 * linear ** (1 / 2.4) - 0.055
+    )
+    return np.rint(srgb * 255).astype(np.uint8)
+
 
 def read_layer(path: Path):
     image = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
@@ -14,7 +26,7 @@ def read_layer(path: Path):
             f"Expected a BGR or BGRA image for layer {path}, got shape {image.shape}"
         )
 
-    color = image[:, :, :3].astype(np.float32)
+    color = cv2.LUT(image[:, :, :3], _LINEAR)
     if image.shape[2] == 4:
         alpha = image[:, :, 3].astype(np.float32) / 255.0
     else:
@@ -24,7 +36,9 @@ def read_layer(path: Path):
 
 
 def shift_layer(color, alpha, offset, canvas_width: int, canvas_height: int):
-    offset_x, offset_y = (float(offset[0]), float(offset[1]))
+    # A full viewport spans two units in cava-bg's normalized coordinates.
+    offset_x = float(offset[0]) * canvas_width / 2
+    offset_y = float(offset[1]) * canvas_height / 2
     if offset_x == 0.0 and offset_y == 0.0:
         return color, alpha
 
@@ -63,21 +77,12 @@ def shift_layer(color, alpha, offset, canvas_width: int, canvas_height: int):
 
 
 def blend_layer(destination, source, alpha, blend_mode: str):
-    normalized_mode = blend_mode.casefold()
-
-    if normalized_mode == "normal":
-        blended = source
-    elif normalized_mode == "screen":
-        blended = 255.0 - ((255.0 - destination) * (255.0 - source) / 255.0)
-    else:
-        raise ValueError(
-            f"Unsupported blend mode in static compositor: {blend_mode}. "
-            "Supported modes: Normal, Screen."
-        )
+    # In cava-bg 73dafb3, both modes select parallax_pipeline_normal.
+    if blend_mode.casefold() not in ("normal", "screen"):
+        raise ValueError(f"Unsupported blend mode in static compositor: {blend_mode}")
 
     alpha = np.clip(alpha[:, :, None], 0.0, 1.0)
-    result = destination * (1.0 - alpha) + blended * alpha
-    return np.clip(result, 0.0, 255.0).astype(np.uint8)
+    return destination * (1.0 - alpha) + source * alpha
 
 
 def compose_layers(
@@ -96,12 +101,12 @@ def compose_layers(
     if not active_layers:
         raise ValueError("No enabled layers selected for static composition")
 
-    first_color, first_alpha = read_layer(layers_directory / active_layers[0]["file"])
-    height, width = first_alpha.shape
-    canvas = np.zeros((height, width, 3), dtype=np.uint8)
-
+    canvas = None
     for layer in active_layers:
         source, alpha = read_layer(layers_directory / layer["file"])
+        if canvas is None:
+            height, width = alpha.shape
+            canvas = np.zeros_like(source)
 
         if source.shape[:2] != (height, width):
             raise ValueError(
@@ -125,4 +130,4 @@ def compose_layers(
             layer.get("blend_mode", "Normal"),
         )
 
-    return canvas
+    return encode_srgb(canvas)

@@ -6,7 +6,7 @@ from common import read_bgr, write_image
 from composite import compose_layers
 from fog import generate_fog
 from mountains import generate_mountains
-from sky import generate_sky
+from sky import generate_sky, grade_sky
 
 
 def parse_args():
@@ -37,10 +37,14 @@ def main():
     previews_directory.mkdir(parents=True, exist_ok=True)
     metadata_directory.mkdir(parents=True, exist_ok=True)
 
+    theme_name = specification["theme"]
+    if theme_name not in specification["themes"]:
+        raise ValueError(f"Unknown parallax theme: {theme_name}")
+    theme = specification["themes"][theme_name]
     generated_layers = {
-        "sky.png": generate_sky(wallpaper, args.sky),
-        "mountains.png": generate_mountains(wallpaper),
-        "fog.png": generate_fog(height, width),
+        "sky.png": grade_sky(generate_sky(wallpaper, args.sky, theme["crop_y"]), theme),
+        "mountains.png": generate_mountains(wallpaper, theme["mountains"]),
+        "fog.png": generate_fog(height, width, theme["fog"]),
     }
 
     for filename, image in generated_layers.items():
@@ -55,17 +59,22 @@ def main():
     palette_names = set(specification.get("palette", {}).get("include", []))
 
     composite = compose_layers(layers_directory, layer_specs)
-    palette = compose_layers(
-        layers_directory,
-        layer_specs,
-        included_names=palette_names,
-    )
+    enabled_names = {
+        layer["name"] for layer in layer_specs if layer.get("enabled", True)
+    }
+    if enabled_names <= palette_names:
+        palette = composite
+    else:
+        palette = compose_layers(
+            layers_directory, layer_specs, included_names=palette_names
+        )
 
     write_image(previews_directory / "composite.png", composite)
     write_image(previews_directory / "palette.png", palette)
 
     manifest = {
         "schema_version": 1,
+        "theme": theme_name,
         "sources": {
             "wallpaper": args.wallpaper.name,
             "sky": args.sky.name if args.sky is not None else None,

@@ -1,8 +1,10 @@
 import cv2
 import numpy as np
 
+from common import bgr
 
-def generate_fog(height: int, width: int):
+
+def generate_fog(height: int, width: int, color: str):
     rng = np.random.default_rng(42)
     noise_height = max(1, height // 16)
     noise_width = max(1, width // 16)
@@ -40,7 +42,7 @@ def generate_fog(height: int, width: int):
 
     fog_image = np.full(
         (height, width, 3),
-        (225, 215, 205),
+        bgr(color),
         dtype=np.uint8,
     )
 

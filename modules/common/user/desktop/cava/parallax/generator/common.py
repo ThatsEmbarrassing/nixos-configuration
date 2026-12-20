@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 
 def read_bgr(path: Path, label: str):
@@ -35,3 +36,21 @@ def resize_cover(image, target_width: int, target_height: int, crop_y: float = 0
     top = round(overflow_y * min(max(crop_y, 0.0), 1.0))
 
     return resized[top : top + target_height, left : left + target_width]
+
+
+def bgr(color: str):
+    red, green, blue = bytes.fromhex(color.removeprefix("#"))
+    return blue, green, red
+
+
+def colorize(gray, ramp):
+    # Extra stops in the shadows preserve rock detail and faint stars.
+    levels = (0, 32, 64, 128, 192, 255)
+    if len(ramp) != len(levels):
+        raise ValueError(f"Expected {len(levels)} colour stops, got {len(ramp)}")
+    colors = np.array([bgr(color) for color in ramp])
+    table = np.stack(
+        [np.interp(np.arange(256), levels, channel) for channel in colors.T],
+        axis=1,
+    )
+    return table.round().astype(np.uint8)[gray]
