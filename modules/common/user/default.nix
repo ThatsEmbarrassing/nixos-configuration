@@ -5,6 +5,7 @@ _: {
     ./shell
     ./desktop
     ./services
+    ./xdg
 
     ./fonts.nix
     ./clipboard.nix

@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.xdg) configHome;
+  inherit (config.xdg) configHome stateHome;
 in
 {
   programs.zsh = {
@@ -11,7 +11,7 @@ in
       size = 10000;
       save = 10000;
 
-      path = "${configHome}/zsh/.zsh_history";
+      path = "${stateHome}/zsh/history";
     };
   };
 }
