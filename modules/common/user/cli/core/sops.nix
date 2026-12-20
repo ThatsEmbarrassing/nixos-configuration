@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 let
   homeDirectory = config.home.homeDirectory;
 in
