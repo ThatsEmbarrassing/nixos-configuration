@@ -35,7 +35,7 @@
         };
 
         soft_wrap = "editor_width";
-        preffered_line_length = 100;
+        preferred_line_length = 100;
         show_wrap_guides = false;
 
         remove_trailing_whitespace_on_save = false;
