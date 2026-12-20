@@ -1,6 +1,8 @@
-{ cosmicLib, ... }:
+{ config, cosmicLib, ... }:
 let
   inherit (cosmicLib.cosmic) mkRON;
+
+  cfg = config.profiles.desktop;
 in
 {
   xdg.configFile."cosmic/io.github.cosmic_utils.minimon-applet-dock" = {
@@ -10,7 +12,7 @@ in
   };
 
   wayland.desktopManager.cosmic = {
-    enable = true;
+    inherit (cfg) enable;
 
     panels = [
       {

@@ -1,12 +1,20 @@
-{ pkgs, root, ... }:
+{
+  config,
+  pkgs,
+  root,
+  ...
+}:
 let
   parallaxAssets = import ./cava/parallax/assets.nix {
     inherit pkgs root;
   };
+
+  cfg = config.profiles.desktop;
 in
 {
   stylix = {
-    enable = true;
+    inherit (cfg) enable;
+
     image = "${parallaxAssets}/previews/palette.png";
     polarity = "dark";
 

@@ -14,11 +14,11 @@ in
   ];
 
   config.profiles = {
-    common.gui.enable = true;
-
+    desktop.enable = true;
+    shell.enable = true;
     monitoring.enable = true;
 
-    shell.enable = true;
+    common.gui.enable = true;
 
     dev = {
       gui.enable = true;

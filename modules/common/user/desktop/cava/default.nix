@@ -1,4 +1,8 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }:
+let
+  cfg = config.profiles.desktop;
+in
+{
   imports = [
     ./parallax
 
@@ -9,7 +13,7 @@
   ];
 
   programs.cava-bg = {
-    enable = true;
+    inherit (cfg) enable;
 
     settings = {
       xray.enabled = false;
