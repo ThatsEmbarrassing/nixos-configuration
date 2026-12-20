@@ -34,7 +34,7 @@
           ];
         };
 
-        soft_wrap = "editor_width";
+        soft_wrap = "bounded";
         preferred_line_length = 100;
         show_wrap_guides = false;
 
