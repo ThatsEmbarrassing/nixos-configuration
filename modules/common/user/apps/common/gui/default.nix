@@ -9,6 +9,7 @@
   imports = [
     ./packages.nix
     ./telegram.nix
+    ./throne.nix
   ];
 
 }
