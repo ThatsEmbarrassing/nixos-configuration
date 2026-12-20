@@ -82,5 +82,21 @@
         system = "x86_64-linux";
         stateVersion = "25.11"; # Do NOT change until you know what you're doing
       };
+
+      devShells.x86_64-linux.default =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        pkgs.mkShell {
+          packages = with pkgs; [
+            just
+            nixfmt
+            statix
+            deadnix
+            nixd
+            shellcheck
+            shfmt
+          ];
+        };
     };
 }
