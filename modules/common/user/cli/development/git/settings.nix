@@ -1,9 +1,5 @@
-{ config, lib, ... }:
-let
-  cfg = config.profiles.development.cli;
-in
-{
-  programs.git.settings = lib.mkIf cfg.enable {
+{ config, ... }: {
+  programs.git.settings = {
     user = {
       name = "Ember";
       email = "Ember@noreply.local";

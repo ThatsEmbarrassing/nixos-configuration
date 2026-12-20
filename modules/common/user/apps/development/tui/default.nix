@@ -1,7 +1,5 @@
 { lib, ... }: {
-  options.profiles.development.tui.enable = lib.mkEnableOption "development tui apps" // {
-    default = true;
-  };
+  options.profiles.dev.tui.enable = lib.mkEnableOption "development tui apps";
 
   imports = [
     ./sqlit.nix

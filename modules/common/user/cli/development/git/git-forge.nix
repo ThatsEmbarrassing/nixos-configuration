@@ -1,19 +1,21 @@
 { host, keyname }:
 { config, lib, ... }:
 let
-  cfg = config.profiles.development.cli;
+  cfg = config.profiles.dev.cli;
 in
 {
-  programs.git.settings.url = lib.mkIf cfg.enable {
-    "git@${host}:".insteadOf = "https://${host}/";
-  };
+  config = lib.mkIf cfg.enable {
+    programs.git.settings.url = {
+      "git@${host}:".insteadOf = "https://${host}/";
+    };
 
-  programs.ssh.settings = lib.mkIf cfg.enable {
-    ${host} = {
-      HostName = host;
-      User = "git";
-      IdentityFile = "~/.ssh/id_ed25519-${keyname}";
-      IdentitiesOnly = "yes";
+    programs.ssh.settings = {
+      ${host} = {
+        HostName = host;
+        User = "git";
+        IdentityFile = "~/.ssh/id_ed25519-${keyname}";
+        IdentitiesOnly = "yes";
+      };
     };
   };
 }

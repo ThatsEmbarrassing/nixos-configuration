@@ -2,16 +2,14 @@
 let
   inherit (config.xdg) cacheHome dataHome;
 
-  cfg = config.profiles.development.cli;
+  cfg = config.profiles.dev.runtimes.node;
 
-  globalStorage = "${dataHome}/${cfg.node.prefix}";
-  cacheStorage = "${cacheHome}/${cfg.node.prefix}";
+  globalStorage = "${dataHome}/${cfg.npm.prefix}";
+  cacheStorage = "${cacheHome}/${cfg.npm.prefix}";
 in
 {
   programs.npm = {
-    inherit (cfg.node) package;
-
-    enable = cfg.enable && cfg.node.enable;
+    inherit (cfg) enable package;
 
     settings = {
       save-exact = true;
@@ -19,13 +17,13 @@ in
       update-notifier = false;
       progress = true;
       init-license = "MIT";
-      min-release-age = cfg.node.minReleaseDays;
+      min-release-age = cfg.npm.minReleaseDays;
       prefix = globalStorage;
       cache = cacheStorage;
     };
   };
 
-  home.sessionPath = lib.mkIf (cfg.enable && cfg.node.enable) [
+  home.sessionPath = lib.mkIf cfg.enable [
     "${globalStorage}/bin"
   ];
 }

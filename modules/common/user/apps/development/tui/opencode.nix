@@ -6,7 +6,7 @@
   ...
 }:
 let
-  cfg = config.profiles.development.tui;
+  cfg = config.profiles.dev.tui;
   opencodeConfig = {
     "$schema" = "https://opencode.ai/config.json";
     model = "ollama/qwen3:8b";

@@ -1,9 +1,5 @@
 { lib, ... }: {
-  options.profiles.monitoring.cli.enable =
-    lib.mkEnableOption "enhanced utilities for system monitoring"
-    // {
-      default = true;
-    };
+  options.profiles.monitoring.enable = lib.mkEnableOption "enhanced utilities for system monitoring";
 
   imports = [
     ./btop.nix

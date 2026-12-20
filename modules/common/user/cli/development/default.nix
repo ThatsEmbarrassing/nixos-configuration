@@ -1,11 +1,8 @@
 { lib, ... }: {
-  options.profiles.development.cli.enable = lib.mkEnableOption "cli modules for development" // {
-    default = true;
-  };
+  options.profiles.dev.cli.enable = lib.mkEnableOption "cli modules for development";
 
   imports = [
     ./git
-    ./node
 
     ./direnv.nix
     ./packages.nix

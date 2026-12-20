@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  cfg = config.profiles.monitoring.cli;
+  cfg = config.profiles.monitoring;
 in
 {
   programs.fastfetch = {

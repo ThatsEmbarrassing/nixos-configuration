@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  cfg = config.profiles.development.cli;
+  cfg = config.profiles.dev.cli;
 in
 {
   programs.direnv = {

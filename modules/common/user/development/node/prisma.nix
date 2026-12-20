@@ -5,10 +5,10 @@
   ...
 }:
 let
-  cfg = config.profiles.development.cli;
+  cfg = config.profiles.dev.runtimes.node;
 in
 {
-  config = lib.mkIf (cfg.enable && cfg.node.enable) {
+  config = lib.mkIf (cfg.enable && cfg.deps.prisma.enable) {
     home.packages = with pkgs; [
       prisma_7
       prisma-engines_7

@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  cfg = config.profiles.development.gui;
+  cfg = config.profiles.dev.gui;
 in
 {
   imports = [

@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.profiles.development.tui;
+  cfg = config.profiles.dev.tui;
 in
 {
   config = lib.mkIf cfg.enable {

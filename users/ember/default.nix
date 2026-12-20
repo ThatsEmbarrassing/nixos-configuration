@@ -16,15 +16,20 @@ in
   config.profiles = {
     common.gui.enable = true;
 
-    development = {
-      gui.enable = true;
-      tui.enable = true;
-      cli = {
-        enable = true;
-        node.enable = true;
-      };
-    };
+    monitoring.enable = true;
 
     shell.enable = true;
+
+    dev = {
+      gui.enable = true;
+      tui.enable = true;
+      cli.enable = true;
+
+      runtimes.node = {
+        enable = true;
+
+        deps.prisma.enable = false;
+      };
+    };
   };
 }
