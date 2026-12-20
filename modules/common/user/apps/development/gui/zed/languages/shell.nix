@@ -7,7 +7,7 @@
     ];
 
     userSettings = {
-      lsp.bash.language-server = {
+      lsp.bash-language-server = {
         binary = {
           path = "${pkgs.bash-language-server}/bin/bash-language-server";
           arguments = [ "start" ];
@@ -15,7 +15,7 @@
 
         settings.bashIde = {
           shellcheckPath = "${pkgs.shellcheck}/bin/shellcheck";
-          smfmt.path = "${pkgs.shfmt}/bin/shfmt";
+          shfmt.path = "${pkgs.shfmt}/bin/shfmt";
         };
       };
 
