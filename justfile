@@ -1,5 +1,8 @@
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
+default_hostname := env("NIXOS_CONFIG_HOST", "hostname")
+default_username := env("NIXOS_CONFIG_USER", "id -un")
+
 default:
     @just --list
 
@@ -25,13 +28,13 @@ deadnix:
 lint: fmt-check statix deadnix
 
 [group("build")]
-build-os hostname="desktop": lint verify
-    nh os build . -H "{{ hostname }}"
+build-os hostname=default_hostname: lint verify
+    nh os build . -H {{ quote(hostname) }}
 
 [group("build")]
-build-home username="ember": lint verify
-    nh home build . -c "{{ username }}"
+build-home username=default_username: lint verify
+    nh home build . -c {{ quote(username) }}
 
 [group("build")]
-build username="ember" hostname="desktop":
-    just build-os {{ hostname }} && just build-home {{ username }}
+build username=default_username hostname=default_hostname:
+    just build-os {{ quote(hostname) }} && just build-home {{ quote(username) }}
