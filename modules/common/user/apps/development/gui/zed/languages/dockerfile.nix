@@ -33,15 +33,15 @@
           "dockerfile-language-server"
           "docker-language-server"
         ];
-
-        file_types.Dockerfile = [
-          "Dockerfile"
-          "Dockerfile.*"
-          "*.Dockerfile"
-          "Containerfile"
-          "Containerfile.*"
-        ];
       };
+
+      file_types.Dockerfile = [
+        "Dockerfile"
+        "Dockerfile.*"
+        "*.Dockerfile"
+        "Containerfile"
+        "Containerfile.*"
+      ];
     };
   };
 }
