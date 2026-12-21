@@ -1,10 +1,20 @@
-{ pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  cfg = config.profiles.desktop;
+in
+{
   imports = [
-
     ./config.nix
   ];
 
-  home.packages = [
-    pkgs.cosmic-ext-applet-minimon
-  ];
+  config = lib.mkIf cfg.enable {
+    home.packages = [
+      pkgs.cosmic-ext-applet-minimon
+    ];
+  };
 }
