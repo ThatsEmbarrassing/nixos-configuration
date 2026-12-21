@@ -1,7 +1,7 @@
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
-default_hostname := env("NIXOS_CONFIG_HOST", "hostname")
-default_username := env("NIXOS_CONFIG_USER", "id -un")
+default_hostname := env("NIXOS_CONFIG_HOST", `hostname`)
+default_username := env("NIXOS_CONFIG_USER", `id -un`)
 
 default:
     @just --list
