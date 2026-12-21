@@ -36,5 +36,4 @@ build-home username=default_username: lint verify
     nh home build . -c {{ quote(username) }}
 
 [group("build")]
-build username=default_username hostname=default_hostname:
-    just build-os {{ quote(hostname) }} && just build-home {{ quote(username) }}
+build username=default_username hostname=default_hostname: (build-os hostname) (build-home username)
