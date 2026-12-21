@@ -24,19 +24,20 @@
           };
         };
 
-        languages.YAML = {
-          tab_size = 2;
-          hard_tabs = false;
+      };
 
-          language_servers = [ "yaml-language-server" ];
+      languages.YAML = {
+        tab_size = 2;
+        hard_tabs = false;
 
-          formatter.external = {
-            command = "${pkgs.prettier}/bin/prettier";
-            arguments = [
-              "--stdin-filepath"
-              "{buffer_path}"
-            ];
-          };
+        language_servers = [ "yaml-language-server" ];
+
+        formatter.external = {
+          command = "${pkgs.prettier}/bin/prettier";
+          arguments = [
+            "--stdin-filepath"
+            "{buffer_path}"
+          ];
         };
       };
     };
