@@ -1,11 +1,9 @@
-{ config, ... }: {
+_: {
   programs.git.settings = {
     user = {
       name = "Ember";
       email = "Ember@noreply.local";
     };
-
-    core.editor = config.home.sessionVariables.EDITOR;
 
     init.defaultBranch = "main";
     pull.rebase = true;
