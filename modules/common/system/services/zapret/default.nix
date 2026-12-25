@@ -23,14 +23,6 @@ in
 {
   environment = { inherit etc; };
 
-  services.resolved = {
-    enable = true;
-    settings.Resolve = {
-      DNSOverTLS = "true";
-      Domains = [ "~." ];
-    };
-  };
-
   services.zapret = {
     inherit params;
 
