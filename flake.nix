@@ -35,12 +35,7 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      nixpkgs-unstable,
-      home-manager,
-      ...
-    }@inputs:
+    { nixpkgs, ... }@inputs:
     let
       root = ./.;
 
