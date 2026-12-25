@@ -21,7 +21,7 @@ in
 {
   config = lib.mkIf cfg.enable {
     xdg.configFile."cosmic/io.github.cosmic_utils.minimon-applet-dock" = {
-      source = ./cosmic-minimon;
+      source = ./applets/minimon;
       recursive = true;
       force = true;
     };
