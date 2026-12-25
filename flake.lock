@@ -390,8 +390,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "sops-nix": "sops-nix",
-        "stylix": "stylix",
-        "uniclipboard": "uniclipboard"
+        "stylix": "stylix"
       }
     },
     "rust-analyzer-src": {
@@ -556,27 +555,6 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
-        "type": "github"
-      }
-    },
-    "uniclipboard": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794473852,
-        "narHash": "sha256-kUJPRPhi3Y1KjeRJmC+/enHWxMMpc6tPWjXoLnLVyJc=",
-        "owner": "UniClipboard",
-        "repo": "UniClipboard",
-        "rev": "c6483d73c7a0234be68571fdb5fa3d38a17c4871",
-        "type": "github"
-      },
-      "original": {
-        "owner": "UniClipboard",
-        "ref": "v1.6.2",
-        "repo": "UniClipboard",
         "type": "github"
       }
     }

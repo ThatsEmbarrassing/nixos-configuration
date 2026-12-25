@@ -23,11 +23,6 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
 
-    uniclipboard = {
-      url = "github:UniClipboard/UniClipboard/v1.6.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     cava-bg = {
       url = "github:leriart/cava-bg";
       inputs.nixpkgs.follows = "nixpkgs";
