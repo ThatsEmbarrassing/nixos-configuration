@@ -6,6 +6,7 @@
   imports = [
     ./packages.nix
     ./telegram.nix
+    ./vivaldi.nix
     ./throne.nix
     ./mpv.nix
   ];

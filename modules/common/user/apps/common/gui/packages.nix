@@ -12,8 +12,6 @@ in
     home.packages = with pkgs; [
       obsidian
       discord
-      vivaldi
-      vivaldi-ffmpeg-codecs
     ];
   };
 }
