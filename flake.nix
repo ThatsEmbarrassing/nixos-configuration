@@ -64,7 +64,7 @@
           root
           ;
 
-        overlays = [ ];
+        overlays = [ ./overlays/home/vivaldi.nix ];
       };
     in
     {
