@@ -1,0 +1,6 @@
+--filter-tcp=443
+--hostlist=/etc/zapret/strategies/youtube/hostlist.txt
+--dpi-desync=fake,multidisorder
+--dpi-desync-ttl=1
+--dpi-desync-autottl=-2
+--dpi-desync-split-pos=midsld

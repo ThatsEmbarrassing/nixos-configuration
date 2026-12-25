@@ -1,0 +1,4 @@
+--filter-udp=19294-19344,50000-50099
+--dpi-desync=fake
+--dpi-desync-repeats=6
+--dpi-desync-any-protocol
