@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, unstable, ... }:
 let
   cfg = config.profiles.dev.gui;
 in
@@ -21,6 +21,8 @@ in
 
   programs.zed-editor = {
     inherit (cfg) enable;
+
+    package = unstable.zed-editor;
 
     defaultEditor = true;
 
