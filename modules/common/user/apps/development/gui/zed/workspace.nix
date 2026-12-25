@@ -9,5 +9,7 @@
     load_direnv = "shell_hook";
 
     session.trust_all_worktrees = false;
+
+    active_pane_modifiers.border_size = 1.0;
   };
 }
