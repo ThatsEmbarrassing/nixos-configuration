@@ -7,6 +7,7 @@ _: {
       inline_blame = {
         enabled = true;
         delay_ms = 500;
+        location = "status_bar";
       };
     };
 
