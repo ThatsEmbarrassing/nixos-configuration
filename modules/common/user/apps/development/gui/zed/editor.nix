@@ -34,5 +34,10 @@ _: {
 
     format_on_save = "on";
     autosave = "on_focus_change";
+
+    cursor_shape = "bar";
+    cursor_blink = false;
+
+    rounded_selection = true;
   };
 }
