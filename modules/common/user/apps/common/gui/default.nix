@@ -10,6 +10,7 @@
     ./packages.nix
     ./telegram.nix
     ./throne.nix
+    ./mpv.nix
   ];
 
 }
