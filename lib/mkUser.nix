@@ -7,6 +7,14 @@ username:
 { system, stateVersion }:
 let
   pkgsFor = import ./pkgsFor.nix;
+  callOverlay = import ./callOverlay.nix {
+    inherit
+      inputs
+      root
+      system
+      unstable
+      ;
+  };
 
   pkgs = pkgsFor inputs.nixpkgs system;
   unstable = pkgsFor inputs.nixpkgs-unstable system;
@@ -24,7 +32,7 @@ inputs.home-manager.lib.homeManagerConfiguration {
 
   modules = [
     {
-      nixpkgs = { inherit overlays; };
+      nixpkgs.overlays = map callOverlay overlays;
 
       home = {
         inherit username;
