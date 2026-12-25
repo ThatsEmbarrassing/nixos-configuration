@@ -1,5 +1,16 @@
 { config, ... }: {
-  networking.networkmanager.enable = true;
+  networking = {
+    nameservers = [
+      "1.1.1.1"
+      "8.8.8.8"
+    ];
+
+    networkmanager = {
+      enable = true;
+
+      dns = "systemd-resolved";
+    };
+  };
 
   boot = {
     extraModulePackages = [ config.boot.kernelPackages.r8125 ];

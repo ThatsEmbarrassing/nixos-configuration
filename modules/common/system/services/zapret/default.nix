@@ -1,10 +1,5 @@
 { lib, ... }:
 let
-  nameservers = [
-    "1.1.1.1"
-    "8.8.8.8"
-  ];
-
   strategies = [
     (import ./strategies/youtube/default.nix)
     (import ./strategies/discord/tcp/default.nix)
@@ -27,12 +22,6 @@ let
 in
 {
   environment = { inherit etc; };
-
-  networking = {
-    inherit nameservers;
-
-    networkmanager.dns = "systemd-resolved";
-  };
 
   services.resolved = {
     enable = true;
