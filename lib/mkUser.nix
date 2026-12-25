@@ -1,26 +1,19 @@
 {
   inputs,
-  home-manager,
-  nixpkgs,
-  nixpkgs-unstable,
+  overlays,
   root,
 }:
 username:
 { system, stateVersion }:
 let
-  pkgsFor =
-    source:
-    import source {
-      inherit system;
-      config.allowUnfree = true;
-    };
+  pkgsFor = import ./pkgsFor.nix;
 
-  pkgs = pkgsFor nixpkgs;
-  unstable = pkgsFor nixpkgs-unstable;
+  pkgs = pkgsFor inputs.nixpkgs system;
+  unstable = pkgsFor inputs.nixpkgs-unstable system;
 
   userConfig = "${root}/users/${username}/default.nix";
 in
-home-manager.lib.homeManagerConfiguration {
+inputs.home-manager.lib.homeManagerConfiguration {
   inherit pkgs;
 
   extraSpecialArgs = {
@@ -31,10 +24,12 @@ home-manager.lib.homeManagerConfiguration {
 
   modules = [
     {
+      nixpkgs = { inherit overlays; };
+
       home = {
         inherit username;
 
-        stateVersion = nixpkgs.lib.mkForce stateVersion;
+        stateVersion = inputs.nixpkgs.lib.mkForce stateVersion;
 
         homeDirectory = "/home/${username}";
         preferXdgDirectories = true;

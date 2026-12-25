@@ -49,25 +49,22 @@
     let
       root = ./.;
 
-      overlays = [ ];
-
       mkHost = import ./lib/mkHost.nix {
         inherit
           inputs
-          overlays
-          nixpkgs
           root
           ;
+
+        overlays = [ ./overlays/system/cosmic.nix ];
       };
 
       mkUser = import ./lib/mkUser.nix {
         inherit
           inputs
-          home-manager
-          nixpkgs
-          nixpkgs-unstable
           root
           ;
+
+        overlays = [ ];
       };
     in
     {

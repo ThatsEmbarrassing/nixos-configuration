@@ -1,7 +1,6 @@
 {
   inputs,
   overlays,
-  nixpkgs,
   root,
 }:
 hostname:
@@ -10,21 +9,35 @@ hostname:
   stateVersion,
 }:
 let
+  pkgsFor = import ./pkgsFor.nix;
+  callOverlay = import ./callOverlay.nix {
+    inherit
+      inputs
+      root
+      system
+      unstable
+      ;
+  };
+
+  unstable = pkgsFor inputs.nixpkgs-unstable system;
+
   hostConfig = "${root}/hosts/${hostname}/default.nix";
 in
-nixpkgs.lib.nixosSystem {
+inputs.nixpkgs.lib.nixosSystem {
   inherit system;
 
-  specialArgs = { inherit inputs root; };
+  specialArgs = { inherit inputs root unstable; };
 
   modules = [
     {
-      nixpkgs.overlays = overlays;
-      nixpkgs.config.allowUnfree = true;
+      nixpkgs = {
+        overlays = map callOverlay overlays;
+        config.allowUnfree = true;
+      };
 
-      system.stateVersion = nixpkgs.lib.mkForce stateVersion;
+      system.stateVersion = inputs.nixpkgs.lib.mkForce stateVersion;
 
-      networking.hostName = nixpkgs.lib.mkForce hostname;
+      networking.hostName = inputs.nixpkgs.lib.mkForce hostname;
 
       environment.sessionVariables = {
         HOSTNAME = hostname;
