@@ -32,6 +32,7 @@ in
 
     enable = true;
     udpSupport = true;
+    httpSupport = false;
     udpPorts = [
       "50000:50099"
       "19294:19344"
