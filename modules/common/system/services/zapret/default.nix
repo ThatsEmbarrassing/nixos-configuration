@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   strategies = [
     (import ./strategies/youtube/default.nix)
@@ -21,7 +21,11 @@ let
   params = mkParams strategies;
 in
 {
-  environment = { inherit etc; };
+  environment = {
+    inherit etc;
+
+    systemPackages = with pkgs; [ zapret ];
+  };
 
   services.zapret = {
     inherit params;
