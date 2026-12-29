@@ -12,8 +12,8 @@ in
     type = lib.types.listOf (lib.types.enum [ "btop" ]);
   };
 
-  config.programs.btop = {
-    inherit (cfg) enable;
+  config.programs.btop = lib.mkIf (lib.elem "btop" cfg.tools) {
+    enable = true;
 
     package = pkgs.btop.override { cudaSupport = true; };
 

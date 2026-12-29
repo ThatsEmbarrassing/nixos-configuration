@@ -7,8 +7,8 @@ in
     type = lib.types.listOf (lib.types.enum [ "fastfetch" ]);
   };
 
-  config.programs.fastfetch = {
-    inherit (cfg) enable;
+  config.programs.fastfetch = lib.mkIf (lib.elem "fastfetch" cfg.tools) {
+    enable = true;
 
     settings = {
       logo = {
