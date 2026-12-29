@@ -29,6 +29,9 @@ inputs.nixpkgs.lib.nixosSystem {
   specialArgs = { inherit inputs root unstable; };
 
   modules = [
+    "${root}/options/shared"
+    "${root}/options/system"
+
     {
       nixpkgs = {
         overlays = map callOverlay overlays;

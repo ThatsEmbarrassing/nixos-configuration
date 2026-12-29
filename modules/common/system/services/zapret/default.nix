@@ -21,13 +21,23 @@ let
   params = mkParams strategies;
 in
 {
-  environment = {
+  options.profiles.network.zapret.strategies = lib.mkOption {
+    type = lib.types.listOf (
+      lib.types.enum [
+        "youtube"
+        "discord/tcp"
+        "discord/udp"
+      ]
+    );
+  };
+
+  config.environment = {
     inherit etc;
 
     systemPackages = with pkgs; [ zapret ];
   };
 
-  services.zapret = {
+  config.services.zapret = {
     inherit params;
 
     enable = true;

@@ -10,7 +10,7 @@ fmt:
     nix fmt
 
 [parallel]
-verify: lint check-os check-home
+verify username=default_username hostname=default_hostname: lint (check-os hostname) (check-home username hostname)
 
 [group("lint")]
 fmt-check:
@@ -30,24 +30,24 @@ lint: fmt-check statix deadnix
 [group("check")]
 check-os hostname=default_hostname:
     nix eval --raw --no-write-lock-file \
-        ".#nixosConfigurations.{{ hostname }}.config.system.build.toplevel.drvPath" > /dev/null
+        {{ quote(".#nixosConfigurations." + hostname + ".config.system.build.toplevel.drvPath") }} > /dev/null
 
 [group("check")]
-check-home username=default_username:
+check-home username=default_username hostname=default_hostname:
     nix eval --raw --no-write-lock-file \
-        ".#homeConfigurations.{{ username }}.activationPackage.drvPath" > /dev/null
+        {{ quote(".#homeConfigurations." + username + "@" + hostname + ".activationPackage.drvPath") }} > /dev/null
 
 [group("check")]
 check-flake:
     nix flake check --no-build --no-write-lock-file
 
 [group("build")]
-build-os hostname=default_hostname: lint verify
+build-os hostname=default_hostname: lint (check-os hostname)
     nh os build . -H {{ quote(hostname) }}
 
 [group("build")]
-build-home username=default_username: lint verify
-    nh home build . -c {{ quote(username) }}
+build-home username=default_username hostname=default_hostname: lint (check-home username hostname)
+    nh home build . -c {{ quote(username + "@" + hostname) }}
 
 [group("build")]
-build username=default_username hostname=default_hostname: (build-os hostname) (build-home username)
+build username=default_username hostname=default_hostname: (build-os hostname) (build-home username hostname)

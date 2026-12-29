@@ -35,7 +35,7 @@
   };
 
   outputs =
-    { nixpkgs, ... }@inputs:
+    { self, nixpkgs, ... }@inputs:
     let
       root = ./.;
 
@@ -65,10 +65,12 @@
         stateVersion = "25.11"; # Do NOT change until you know what you're doing
       };
 
-      homeConfigurations.ember = mkUser "ember" {
+      homeConfigurations."ember@desktop" = mkUser "ember" self.nixosConfigurations.desktop {
         system = "x86_64-linux";
         stateVersion = "25.11"; # Do NOT change until you know what you're doing
       };
+
+      homeConfigurations.ember = self.homeConfigurations."ember@desktop";
 
       devShells.x86_64-linux.default =
         let

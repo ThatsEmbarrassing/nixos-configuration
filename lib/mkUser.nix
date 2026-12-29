@@ -3,7 +3,7 @@
   overlays,
   root,
 }:
-username:
+username: host:
 { system, stateVersion }:
 let
   pkgsFor = import ./pkgsFor.nix;
@@ -28,9 +28,22 @@ inputs.home-manager.lib.homeManagerConfiguration {
     inherit inputs;
     inherit unstable;
     inherit root;
+
+    hostProfiles.profiles = {
+      inherit (host.config.profiles)
+        gui
+        ai
+        containers
+        boot
+        ;
+      shell = { inherit (host.config.profiles.shell) installed default; };
+      network = { inherit (host.config.profiles.network) zapret; };
+    };
   };
 
   modules = [
+    "${root}/options/user"
+
     {
       nixpkgs.overlays = map callOverlay overlays;
 

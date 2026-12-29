@@ -17,8 +17,4 @@ let
       ;
   };
 in
-overlay:
-if builtins.isPath overlay then
-  call overlay { }
-else
-  overlay
+overlay: if builtins.isPath overlay then call overlay { } else overlay

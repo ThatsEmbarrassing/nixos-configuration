@@ -1,9 +1,13 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   cfg = config.profiles.monitoring;
 in
 {
-  programs.fastfetch = {
+  options.profiles.monitoring.tools = lib.mkOption {
+    type = lib.types.listOf (lib.types.enum [ "fastfetch" ]);
+  };
+
+  config.programs.fastfetch = {
     inherit (cfg) enable;
 
     settings = {

@@ -1,5 +1,9 @@
-{ pkgs, ... }: {
-  boot = {
+{ lib, pkgs, ... }: {
+  options.profiles.boot.loader = lib.mkOption {
+    type = lib.types.nullOr (lib.types.enum [ "systemd-boot" ]);
+  };
+
+  config.boot = {
     kernelParams = [
       "video=DP-1:2560x1440@60"
 

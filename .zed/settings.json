@@ -10,7 +10,7 @@
             "expr": "(builtins.getFlake (builtins.getEnv \"NIXOS_CONFIG_ROOT\")).nixosConfigurations.${builtins.getEnv \"NIXOS_CONFIG_HOST\"}.options",
           },
           "home-manager": {
-            "expr": "(builtins.getFlake (builtins.getEnv \"NIXOS_CONFIG_ROOT\")).homeConfigurations.${builtins.getEnv \"NIXOS_CONFIG_USER\"}.options",
+            "expr": "(builtins.getFlake (builtins.getEnv \"NIXOS_CONFIG_ROOT\")).homeConfigurations.\"${builtins.getEnv \"NIXOS_CONFIG_USER\"}@${builtins.getEnv \"NIXOS_CONFIG_HOST\"}\".options",
           },
         },
       },

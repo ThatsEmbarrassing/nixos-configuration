@@ -1,9 +1,18 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.profiles.monitoring;
 in
 {
-  programs.btop = {
+  options.profiles.monitoring.tools = lib.mkOption {
+    type = lib.types.listOf (lib.types.enum [ "btop" ]);
+  };
+
+  config.programs.btop = {
     inherit (cfg) enable;
 
     package = pkgs.btop.override { cudaSupport = true; };

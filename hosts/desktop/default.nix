@@ -16,4 +16,43 @@ in
 
     ./hardware-configuration.nix
   ];
+
+  profiles = {
+    gui.session = "cosmic";
+
+    shell = {
+      installed = [ "zsh" ];
+      default = "zsh";
+    };
+
+    boot = {
+      loader = "systemd-boot";
+      mode = "quiet";
+      splash.enable = true;
+      recovery.enable = true;
+    };
+
+    containers = {
+      engine = "docker";
+      rootless = true;
+    };
+
+    ai = {
+      backend = "ollama";
+      acceleration = "cuda";
+      models = [
+        "qwen3.5:4b"
+        "qwen3:8b"
+        "qwen2.5-coder:7b"
+        "deepseek-r1:8b"
+        "gemma3:4b"
+      ];
+    };
+
+    network.zapret.strategies = [
+      "youtube"
+      "discord/tcp"
+      "discord/udp"
+    ];
+  };
 }

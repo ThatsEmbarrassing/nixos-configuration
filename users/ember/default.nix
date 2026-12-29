@@ -16,7 +16,10 @@ in
   config.profiles = {
     desktop.enable = true;
     shell.enable = true;
-    monitoring.enable = true;
+    monitoring.tools = [
+      "btop"
+      "fastfetch"
+    ];
 
     common.gui.enable = true;
 

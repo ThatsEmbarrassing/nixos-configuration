@@ -1,15 +1,19 @@
-{ pkgs, ... }: {
-  services.ollama = {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  options.profiles.ai.backend = lib.mkOption {
+    type = lib.types.nullOr (lib.types.enum [ "ollama" ]);
+  };
+
+  config.services.ollama = {
     enable = true;
     package = pkgs.ollama-cuda;
 
-    loadModels = [
-      "qwen3.5:4b"
-      "qwen3:8b"
-      "qwen2.5-coder:7b"
-      "deepseek-r1:8b"
-      "gemma3:4b"
-    ];
+    loadModels = config.profiles.ai.models;
 
     environmentVariables = {
       OLLAMA_MAX_LOADED_MODELS = "1";
