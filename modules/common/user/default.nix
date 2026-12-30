@@ -4,6 +4,7 @@ _: {
     ./cli
     ./shell
     ./desktop
+    ./proxy
     ./services
     ./development
     ./xdg

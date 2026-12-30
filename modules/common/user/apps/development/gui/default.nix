@@ -1,8 +1,5 @@
-{ lib, ... }: {
-  options.profiles.dev.gui.enable = lib.mkEnableOption "development gui apps";
-
+_: {
   imports = [
     ./zed
   ];
-
 }

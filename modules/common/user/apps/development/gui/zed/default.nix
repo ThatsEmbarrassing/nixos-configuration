@@ -1,9 +1,13 @@
 { config, unstable, ... }:
 let
-  cfg = config.profiles.dev.gui;
+  cfg = config.profiles.apps.editors.zed;
+
+  proxy = if cfg.proxy != null then config.profiles.proxy.servers.${cfg.proxy} else null;
 in
 {
   imports = [
+    ./options.nix
+    ./xdg.nix
     ./languages
     ./panels
 
@@ -24,10 +28,10 @@ in
 
     package = unstable.zed-editor;
 
-    defaultEditor = true;
+    defaultEditor = cfg.isDefault;
 
     userSettings = {
-      proxy = "";
+      proxy = if proxy != null then proxy.url else "";
       semantic_tokens = "off";
 
       disable_ai = true;

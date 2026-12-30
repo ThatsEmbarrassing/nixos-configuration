@@ -1,8 +1,13 @@
 { config, unstable, ... }:
 let
-  cfg = config.profiles.shell;
+  cfg = config.profiles.apps.terminals.kitty;
 in
 {
+  imports = [
+    ./options.nix
+    ./xdg.nix
+  ];
+
   programs.kitty = {
     inherit (cfg) enable;
 

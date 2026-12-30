@@ -1,14 +1,13 @@
-{ lib, ... }:
-{
-  options.profiles.common.gui.enable =
-    lib.mkEnableOption "common gui apps (like browsers, messengers, etc.)";
-
+_: {
   imports = [
-    ./packages.nix
-    ./telegram.nix
-    ./vivaldi.nix
-    ./throne.nix
-    ./mpv.nix
+    ./vivaldi
+    ./throne
+    ./obsidian
+    ./discord
+    ./telegram
+    ./kitty
+    ./cosmic-files
+    ./cosmic-terminal
+    ./mpv
   ];
-
 }

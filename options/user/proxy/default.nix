@@ -24,6 +24,8 @@ in
     };
 
     environment = mkProxyOption {
+      default = null;
+
       description = ''
         Proxy server used for environment variables.
         Set to null to disable proxy environment configuration.

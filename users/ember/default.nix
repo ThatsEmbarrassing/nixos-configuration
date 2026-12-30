@@ -14,16 +14,70 @@ in
   ];
 
   config.profiles = {
+    apps = {
+      common.installed = [
+        "throne"
+        "obsidian"
+      ];
+
+      messengers.installed = [
+        "discord"
+        "telegram"
+      ];
+
+      browsers = {
+        installed = [ "vivaldi" ];
+        default = "vivaldi";
+      };
+
+      editors = {
+        installed = [ "zed" ];
+        default = "zed";
+
+        zed.proxy = null;
+      };
+
+      terminals = {
+        installed = [
+          "kitty"
+          "cosmic-terminal"
+        ];
+        default = "kitty";
+      };
+
+      fileManagers = {
+        installed = [ "cosmic-files" ];
+        default = "cosmic-files";
+      };
+
+      audioPlayers = {
+        installed = [ "mpv" ];
+        default = "mpv";
+      };
+
+      videoPlayers = {
+        installed = [ "mpv" ];
+        default = "mpv";
+      };
+    };
+
+    proxy = {
+      servers.local = {
+        host = "127.0.0.1";
+        port = 2080;
+        protocol = "mixed";
+      };
+
+      default = "local";
+    };
+
     shell.enable = true;
     monitoring.tools = [
       "btop"
       "fastfetch"
     ];
 
-    common.gui.enable = true;
-
     dev = {
-      gui.enable = true;
       tui.enable = true;
       cli.enable = true;
 
