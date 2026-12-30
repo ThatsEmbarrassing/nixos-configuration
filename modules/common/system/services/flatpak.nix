@@ -1,3 +1,3 @@
-_: {
-  services.flatpak.enable = true;
+{ config, ... }: {
+  services.flatpak.enable = config.profiles.gui.enable;
 }

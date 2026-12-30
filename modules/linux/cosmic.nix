@@ -1,9 +1,15 @@
-{ lib, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
   options.profiles.gui.session = lib.mkOption {
     type = lib.types.nullOr (lib.types.enum [ "cosmic" ]);
   };
 
-  config = {
+  config = lib.mkIf (config.profiles.gui.session == "cosmic") {
     services.displayManager.cosmic-greeter.enable = true;
     services.desktopManager.cosmic.enable = true;
 

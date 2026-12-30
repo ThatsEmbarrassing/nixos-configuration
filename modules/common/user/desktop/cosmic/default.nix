@@ -1,18 +1,15 @@
 {
-  config,
+  hostProfiles,
   lib,
   pkgs,
   ...
 }:
-let
-  cfg = config.profiles.desktop;
-in
 {
   imports = [
     ./config.nix
   ];
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf (hostProfiles.profiles.gui.session == "cosmic") {
     home.packages = [
       pkgs.cosmic-ext-applet-minimon
     ];

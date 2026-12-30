@@ -14,7 +14,6 @@ in
   ];
 
   config.profiles = {
-    desktop.enable = true;
     shell.enable = true;
     monitoring.tools = [
       "btop"

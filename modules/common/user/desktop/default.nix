@@ -1,6 +1,4 @@
-{ lib, ... }: {
-  options.profiles.desktop.enable = lib.mkEnableOption "Enhanced modules for desktop";
-
+_: {
   imports = [
     ./cava
     ./colors

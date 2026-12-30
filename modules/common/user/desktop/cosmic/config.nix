@@ -1,12 +1,10 @@
 {
-  config,
+  hostProfiles,
   lib,
   cosmicLib,
   ...
 }:
 let
-  cfg = config.profiles.desktop;
-
   panelsSource = rec {
     dir = ./panels;
     files = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) (
@@ -19,7 +17,7 @@ let
   ) panelsSource.files;
 in
 {
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf (hostProfiles.profiles.gui.session == "cosmic") {
     xdg.configFile."cosmic/io.github.cosmic_utils.minimon-applet-dock" = {
       source = ./applets/minimon;
       recursive = true;

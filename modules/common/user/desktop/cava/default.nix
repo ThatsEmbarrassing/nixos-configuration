@@ -1,12 +1,9 @@
 {
-  config,
+  hostProfiles,
   lib,
   pkgs,
   ...
 }:
-let
-  cfg = config.profiles.desktop;
-in
 {
   imports = [
     ./parallax
@@ -17,7 +14,7 @@ in
     ./general.nix
   ];
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf (hostProfiles.profiles.gui.session == "cosmic") {
     programs.cava-bg = {
       enable = true;
 
